@@ -4,12 +4,12 @@
   "date": "2026-11-10",
   "memo": "LLM | API 호출 후 반응형 챗봇 만들기 진행",
   "tags": [
-    "교육",
+    "가이드",
     "LLM"
   ],
-  "last_edited_time": "2026-11-18T07:28:00.000Z",
-  "content_hash": "cbb8b46f755a8c3e20db73d6f90b664102758feb762275d0eafc6d7d4fb49625",
+  "last_edited_time": "2026-11-29T11:46:00.000Z",
+  "content_hash": "97ee4843f59064606a964e56b5a3e777d467524297d182ad1e4aeaccb4f5e9a2",
   "notion_url": "https://app.notion.com/p/LLM-OpenAI-API-1-D-22-414d9e129df78056bd46dae5123cbef0",
-  "exported_at": "2026-11-22T11:55:44.638688+00:00",
+  "exported_at": "2026-11-29T12:01:14.046431+00:00",
   "status": "draft"
 }

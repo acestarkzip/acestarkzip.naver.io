@@ -1,0 +1,15 @@
+{
+  "notion_page_id": "422d9e12-9df7-808f-8087-f1468f2d3f27",
+  "title": "DLI #02 - Building Your First Robot in Isaac Sim | Isaac Sim 로봇 제작과 물리·제어 기초",
+  "date": "2026-11-24",
+  "memo": "NVIDIA Isaac Sim에서 4륜 로봇을 직접 제작하고 물리 엔진과 제어기를 활용하여 움직입니다.",
+  "tags": [
+    "가이드",
+    "Isaac Sim"
+  ],
+  "last_edited_time": "2026-11-29T11:47:00.000Z",
+  "content_hash": "b0d1977841353d1d0a97d43fc4f22c88f77c98841c56b37e6b28f7b43ed1f3ad",
+  "notion_url": "https://app.notion.com/p/DLI-02-Building-Your-First-Robot-in-Isaac-Sim-Isaac-Sim-422d9e129df7808f8087f1468f2d3f27",
+  "exported_at": "2026-11-29T12:02:17.811702+00:00",
+  "status": "draft"
+}

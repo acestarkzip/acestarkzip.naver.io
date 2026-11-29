@@ -2,67 +2,67 @@
   "version": 1,
   "pages": {
     "41ad9e12-9df7-80ac-999d-e5b0fe351760": {
-      "folder": "2026-11-16_LLM_프로젝트_진행_5일차_(D+26)",
-      "last_edited_time": "2026-11-18T07:28:00.000Z",
-      "content_hash": "bdb8ac32db6810335c74153c2a2de43e46c28d7b0d5f95d330892c746f03b243",
+      "folder": "2026-11-16_[프로젝트]_LLM_기반_에이전트_워크플로우_설계_및_구현",
+      "last_edited_time": "2026-11-29T11:52:00.000Z",
+      "content_hash": "f98087d52dd91a5735d5ebba2233d015bbf955bcc9d3f58132782c56fa5739e1",
       "status": "draft",
-      "title": "LLM 프로젝트 진행 5일차 (D+26)",
+      "title": "[프로젝트] LLM 기반 에이전트 워크플로우 설계 및 구현",
       "date": "2026-11-16"
     },
     "41bd9e12-9df7-8001-9db6-e2dcd82f6e52": {
-      "folder": "2026-11-17_C++_1일차_(D+27)",
-      "last_edited_time": "2026-11-19T00:06:00.000Z",
-      "content_hash": "e07522d307a48f03e78184170c9a7529157387e63c32fe61daa0ddc84cfffecd",
+      "folder": "2026-11-17_C++_#01_기본_자료형,_연산자와_제어_흐름_정리",
+      "last_edited_time": "2026-11-29T11:52:00.000Z",
+      "content_hash": "07757883b91450170391778a91e830703df2e42792ed03fc5329e7148ee18ece",
       "status": "draft",
-      "title": "C++ 1일차 (D+27)",
+      "title": "C++ #01 | 기본 자료형, 연산자와 제어 흐름 정리",
       "date": "2026-11-17"
     },
     "41cd9e12-9df7-80af-bfc7-d6849f72a393": {
-      "folder": "2026-11-18_C++_2일차_(D+28)",
-      "last_edited_time": "2026-11-19T00:06:00.000Z",
-      "content_hash": "f2b8c31ee82be3fe8f29cb527bcd7a2e3ead20bb907f8f4ecd76fce07583e36e",
+      "folder": "2026-11-18_C++_#02_함수와_포인터를_활용한_메모리_제어",
+      "last_edited_time": "2026-11-29T11:52:00.000Z",
+      "content_hash": "bd1ddfbdeb90b6e3d12702a493e5d31fe39a5449ef98a05c313cfc7469a67ab8",
       "status": "draft",
-      "title": "C++ 2일차 (D+28)",
+      "title": "C++ #02 | 함수와 포인터를 활용한 메모리 제어",
       "date": "2026-11-18"
     },
     "41dd9e12-9df7-8022-bc91-f082e1b1832c": {
-      "folder": "2026-11-19_C++_3일차_(D+29)",
-      "last_edited_time": "2026-11-19T05:45:00.000Z",
-      "content_hash": "0502a10d85b0a719af22773e31d614f477d2b841c5ee4d00c002bcc9213e6c20",
+      "folder": "2026-11-19_C++_#03_표준_라이브러리(STL)_핵심_컨테이너_구조",
+      "last_edited_time": "2026-11-29T11:52:00.000Z",
+      "content_hash": "d1b89f807654eaeca1f90592530385e38742c2f1642fdcec1db810f91a3095ac",
       "status": "draft",
-      "title": "C++ 3일차 (D+29)",
+      "title": "C++ #03 | 표준 라이브러리(STL) 핵심 컨테이너 구조",
       "date": "2026-11-19"
     },
     "41dd9e12-9df7-8052-b1ad-cd5832eec025": {
-      "folder": "2026-11-19_C++_왜_알아야_하고,_어떻게_응용할_수_있는가",
-      "last_edited_time": "2026-11-21T09:51:00.000Z",
-      "content_hash": "f370962a91570e784857154dfa67c0f1415594a3b66b3944b963ed0b9a8480f7",
+      "folder": "2026-11-19_로보틱스·AI에서_C++이_필수인_이유와_실무_활용",
+      "last_edited_time": "2026-11-29T11:52:00.000Z",
+      "content_hash": "35af5b6b707df6aad33e14af0b36fd3607918a6d351e47a49da5de5d0382b581",
       "status": "draft",
-      "title": "C++ 왜 알아야 하고, 어떻게 응용할 수 있는가?",
+      "title": "로보틱스·AI에서 C++이 필수인 이유와 실무 활용",
       "date": "2026-11-19"
     },
     "41ed9e12-9df7-8011-ab7f-eb62bdba070b": {
-      "folder": "2026-11-20_ROS_2_Jazzy_기초_정리_개념·생태계부터_Turtlesim_통신_실습까지",
-      "last_edited_time": "2026-11-21T09:41:00.000Z",
-      "content_hash": "429fafe02b488e65048ea8b31934bc033c6c8e7fcced46e72f4c6ab5ff2dbe5b",
+      "folder": "2026-11-20_ROS_2_Jazzy_가이드_핵심_아키텍처와_Turtlesim_통신_구조",
+      "last_edited_time": "2026-11-29T11:52:00.000Z",
+      "content_hash": "7bb984d1d285e034ec6a580652a53655a254f76f870c3291915ed2b620cf0788",
       "status": "draft",
-      "title": "ROS 2 Jazzy 기초 정리: 개념·생태계부터 Turtlesim 통신 실습까지",
+      "title": "ROS 2 Jazzy 가이드: 핵심 아키텍처와 Turtlesim 통신 구조",
       "date": "2026-11-20"
     },
     "420d9e12-9df7-80a9-bd2d-d0d943ef5000": {
-      "folder": "2026-11-21_EP.01_-_왜_OpenUSD를_사용해야_할까요_NVIDIA_Omniverse와_3D_시뮬레이션의_핵심_기술",
-      "last_edited_time": "2026-11-22T07:55:00.000Z",
-      "content_hash": "b90979d73eb53950f48f5d3bc309ba4cbbd818814782b7a466d45078f08fca35",
+      "folder": "2026-11-21_OpenUSD_EP.01_-_왜_OpenUSD를_사용해야_할까요_NVIDIA_Omniverse와_3D_시뮬레이션의_핵심_기술",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "c46a176faea5b9a0d7d41549a61d8bc03e20c7b042414e9c756fd9f4ec4812f3",
       "status": "draft",
-      "title": "EP.01 - 왜 OpenUSD를 사용해야 할까요? NVIDIA Omniverse와 3D 시뮬레이션의 핵심 기술",
+      "title": "OpenUSD EP.01 - 왜 OpenUSD를 사용해야 할까요? NVIDIA Omniverse와 3D 시뮬레이션의 핵심 기술",
       "date": "2026-11-21"
     },
     "420d9e12-9df7-8066-b41f-e79f70458698": {
-      "folder": "2026-11-22_EP.02_-_OpenUSD의_Stage란_무엇일까요_(What_Is_a_Stage)",
-      "last_edited_time": "2026-11-22T07:54:00.000Z",
-      "content_hash": "47563423b1e66074bb9bf85cec35ed6737b15a8918618ef73b4ec6c302a45271",
+      "folder": "2026-11-22_OpenUSD_EP.02_-_OpenUSD의_Stage란_무엇일까요_(What_Is_a_Stage)",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "c93357aa7eb4880f95ff27893ead6e80e844cd482e65ea25c7173f3d446fa343",
       "status": "draft",
-      "title": "EP.02 - OpenUSD의 Stage란 무엇일까요? (What Is a Stage?)",
+      "title": "OpenUSD EP.02 - OpenUSD의 Stage란 무엇일까요? (What Is a Stage?)",
       "date": "2026-11-22"
     },
     "40dd9e12-9df7-808b-9e85-eed110493070": {
@@ -115,300 +115,316 @@
     },
     "409d9e12-9df7-805f-b6b1-e821c5e22c5d": {
       "folder": "2026-10-12_Linux_리눅스_기초_1일차_(D+1)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "aa0c6730be640f0c708e390369d245c3e1564b12ba92a294e980eac195ec85ce",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "35ee8294d7393ed7c124c341afd17bd76d12ce82a6f79c150cd0f1246abb9c2d",
       "status": "draft",
       "title": "Linux : 리눅스 기초 1일차 (D+1)",
       "date": "2026-10-12"
     },
     "409d9e12-9df7-8089-94a7-e128b104d28c": {
       "folder": "2026-10-13_Linux_리눅스_기초_2일차_(D+2)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "3f9eacae3899b7d21994c98c0533ebf09edb61ee47617f09002e86a8760ef855",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "ef3fe062699c2d8a1ea279066be4ff4157d24c26010e39e0a1cf82199c9cca1a",
       "status": "draft",
       "title": "Linux : 리눅스 기초 2일차 (D+2)",
       "date": "2026-10-13"
     },
     "409d9e12-9df7-80f7-85aa-e1e834241f93": {
       "folder": "2026-10-14_Linux_리눅스_기초_3일차_(D+3)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "9a3772d61423afd8276481a094420ba002f9e91a62b2a0f261e774b4b0a41270",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "011633d6bff1b3ee975ab520f252d6586d7b6317ca240abd1fb91df2439e6040",
       "status": "draft",
       "title": "Linux : 리눅스 기초  3일차 (D+3)",
       "date": "2026-10-14"
     },
     "409d9e12-9df7-808c-909b-e8f809f9370e": {
       "folder": "2026-10-15_Python_파이썬_프로그래밍_기초_문법_1일차_(D+4)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "5fea09e849b1f2c259f49c94c22e392a2a14b1d2f3c10a5eff94e7d7616fb48e",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "998fd3b1b77afac49a6473fcc81d4b30d58a657a55ae4b177a9dac3627ca7a0b",
       "status": "draft",
       "title": "Python : 파이썬 프로그래밍 기초 문법  1일차 (D+4)",
       "date": "2026-10-15"
     },
     "409d9e12-9df7-8029-ae58-eb88b17aedcb": {
       "folder": "2026-10-16_Python_파이썬_프로그래밍_기초_문법_2일차_(D+5)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "1b020f2aa990943272a7745f2296730860f0160bc00b2c1beed488bc0c6c09ad",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "50c42da3abeb206fc76dcd30919120366ca01c6ae1a159b6bb8eb3db7bbe4aff",
       "status": "draft",
       "title": "Python : 파이썬 프로그래밍 기초 문법 2일차 (D+5)",
       "date": "2026-10-16"
     },
     "409d9e12-9df7-80e4-a7a4-ebe22c6c69ca": {
       "folder": "2026-10-19_Python_파이썬_프로그래밍_심화_문법_1일차_(D+6)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "35489fdad3bc90992cd0d6f267dffa7b5009d221aefa58b737ceadbb5485b6f2",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "43b7d0858b356dba5de4a843d9744d0d00069d87b77ff0f5dc8b8a3a5218da24",
       "status": "draft",
       "title": "Python : 파이썬 프로그래밍 심화 문법 1일차 (D+6)",
       "date": "2026-10-19"
     },
     "409d9e12-9df7-803f-981c-f060d66305b6": {
       "folder": "2026-10-20_Python_파이썬_프로그래밍_심화_문법_2일차_(D+7)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "3aef4606f14eddc61647cb30cf91a1bdd25118688051f888c86a77ce1949db9a",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "3f6fa275bb5590d204d21cce6eaa66bdfb079a8c502174cb56ae9c37a36cc6e1",
       "status": "draft",
       "title": "Python : 파이썬 프로그래밍 심화 문법 2일차 (D+7)",
       "date": "2026-10-20"
     },
     "409d9e12-9df7-80de-9ff5-fcbc31efe7b6": {
       "folder": "2026-10-21_Python_데이터_분석_및_실무_활용_1일차_(D+8)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "3180727dad5743fca9da85bb354970633434e78daf19bafefb11587adc782b9f",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "758d6971c9f48482c6abff28e2127bd1ce45809db3f392af6aa4df2153fcea39",
       "status": "draft",
       "title": "Python : 데이터 분석 및 실무 활용 1일차 (D+8)",
       "date": "2026-10-21"
     },
     "409d9e12-9df7-80e9-bae4-ea194a036fb1": {
       "folder": "2026-10-22_Python_데이터_분석_및_실무_활용_2일차_(D+9)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "fcef8e282ee778d2db35995acd80e312a1a52747bd45b575b0aab3c6fa90f836",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "a33718be35c99c26a095affdb54cdecc6d458a2f24241d4f04b0c16fe414b4e4",
       "status": "draft",
       "title": "Python : 데이터 분석 및 실무 활용 2일차 (D+9)",
       "date": "2026-10-22"
     },
     "409d9e12-9df7-80c6-a867-f17060d3ef8d": {
       "folder": "2026-10-23_Python_데이터_분석_및_실무_활용_3일차_(D+10)",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "173f9bc3fd8e68bb9c3e0311736c9163b24e056b928f2ad880a1c1682ffce045",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "78081bf35fef649305731bcac0041dff8be7431140a649bd4c3d4ed78c57b8db",
       "status": "draft",
       "title": "Python : 데이터 분석 및 실무 활용 3일차 (D+10)",
       "date": "2026-10-23"
     },
     "409d9e12-9df7-8005-bbc6-e2ed35c1246d": {
       "folder": "2026-10-26_Python_Machine_Learning_1일차_(D+11)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "03559892d68cd9e61e272b0709de1411bb048bd932ba9cc79fa22785f3a42242",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "f7609be3658039e0fa5addfc38766c952b764c39dbe535b757752ad6d53108e0",
       "status": "draft",
       "title": "Python : Machine Learning 1일차 (D+11)",
       "date": "2026-10-26"
     },
     "409d9e12-9df7-802d-bbe2-cb4d97eb412f": {
       "folder": "2026-10-27_Python_Machine_Learning_2일차_(D+12)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "3558e01aae36af440c4c86b076465db600cc3bcce91c5182ec676ca89999c14d",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "0291ac8c34693bc495cb1d8acf69dcc27be65f24863d513e07c6bd495796090a",
       "status": "draft",
       "title": "Python : Machine Learning 2일차 (D+12)",
       "date": "2026-10-27"
     },
     "409d9e12-9df7-8021-86fe-e388faa78a68": {
       "folder": "2026-10-28_Python_Machine_Learning_3일차_(D+13)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "5967339474c17253c252e23377df9033079ca11ae445e562c26e8dad0384711e",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "682323b50120762c2c72d18bd86e65fd995347e9daa3061cb0976d5ba8b59901",
       "status": "draft",
       "title": "Python : Machine Learning 3일차 (D+13)",
       "date": "2026-10-28"
     },
     "409d9e12-9df7-8029-a25c-ffd7a8d57ef8": {
       "folder": "2026-10-29_Python_Machine_Learning_4일차_(D+14)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "9a3912a686fb1577d5d4720060cb611aa2c416f77a9838b78418a0d0b9ea39f6",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "eaaf74353c47146220191b6e104241e88d3a16832a7571715a865086b782da20",
       "status": "draft",
       "title": "Python : Machine Learning 4일차 (D+14)",
       "date": "2026-10-29"
     },
     "40ad9e12-9df7-8071-a0ca-f2b0a5322c6e": {
       "folder": "2026-10-30_Python_Machine_Learning_5일차_(D+15)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "272aec5634de282de74927bb0969d50ab087d7fd8aee58914a0f76ef94080f73",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "e382f8c6df9df8a722601f223eeff41b3b32eebddb32bf9f93822d6a8e38ff9d",
       "status": "draft",
       "title": "Python : Machine Learning 5일차 (D+15)",
       "date": "2026-10-30"
     },
     "40ad9e12-9df7-80d6-a5ec-f744d584eec3": {
       "folder": "2026-10-31_Self-Taught_1주차부터_3주차까지_복습",
-      "last_edited_time": "2026-11-12T13:13:00.000Z",
-      "content_hash": "c15bf218ea2452e50d8752fcaf2ab7dcfa1a97da927616b876c9814edd9fbcb7",
+      "last_edited_time": "2026-11-29T11:48:00.000Z",
+      "content_hash": "4f4b9893c8bfdfb5b477fc807935e9a305f7f594d3ba5c40fdc2538517d2bc97",
       "status": "draft",
       "title": "Self-Taught : 1주차부터 3주차까지 복습",
       "date": "2026-10-31"
     },
     "40ad9e12-9df7-8039-99f8-fc34404d7760": {
       "folder": "2026-10-31_Self-Taught_4주차_진행될_내용_선행학습",
-      "last_edited_time": "2026-11-08T06:14:00.000Z",
-      "content_hash": "ff01ba2badd7ddbd608aad0b9ae09fafc20293f00b9c6273c6e3e6df61ae25ec",
+      "last_edited_time": "2026-11-29T11:48:00.000Z",
+      "content_hash": "ddf765aea200ddbbeafb13c30bbf9fec1c26c7e58e71fd7f58690ae96ff190f9",
       "status": "draft",
       "title": "Self-Taught : 4주차 진행될 내용 선행학습",
       "date": "2026-10-31"
     },
     "40bd9e12-9df7-8021-b9c3-fc931c30a161": {
       "folder": "2026-11-01_Self-Taught_블로그_개선_(메모_참고)",
-      "last_edited_time": "2026-11-08T06:14:00.000Z",
-      "content_hash": "7fd1e282e2c97dbda6a4f8b148bda78cef50526a15bd7497173eb86a9511d284",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "778b83978337bdc027495fc01874fab475d1569831b5af6f21296c6840c3cfb1",
       "status": "draft",
       "title": "Self-Taught : 블로그 개선 (메모 참고)",
       "date": "2026-11-01"
     },
     "40bd9e12-9df7-8016-aad9-f83c8c5d11d6": {
       "folder": "2026-11-02_Python_ML_프로젝트_2개_진행_(D+16)",
-      "last_edited_time": "2026-11-12T13:14:00.000Z",
-      "content_hash": "650143598eaaee6c23e7ae2b9929fd63a902526fc68603f96bf3988d348426e1",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "c79b0c9a8150cf007e3e2f98fb172c11a2af6f3baa2c27b0b32f27811beec48e",
       "status": "draft",
       "title": "Python :  ML 프로젝트 2개 진행 (D+16)",
       "date": "2026-11-02"
     },
     "40cd9e12-9df7-80e5-a67d-e4649b05c6b8": {
       "folder": "2026-11-03_Python_Deep_Learning_1일차_(D+17)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "193ef91694408c36f186fbf8350bb47eeee9c40b2d4c688fea64cfb71bbc0611",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "7ba60c7637a878f04bbc8ba092836f920d7cdd6683eeceebcebd452340b200a0",
       "status": "draft",
       "title": "Python :  Deep Learning 1일차 (D+17)",
       "date": "2026-11-03"
     },
     "410d9e12-9df7-803b-a8b1-cd16629d97f4": {
       "folder": "2026-11-04_Python_Deep_Learning_2일차_(D+18)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "9eac89b0f52e6843f4dbe8bfcb2f557bb295234907537c495f570c3b2e28cf8e",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "83c4ad73c6beac77a1cc3ca065d30c7f11f7bcecf15be609c44749e7cdcb34ae",
       "status": "draft",
       "title": "Python :  Deep Learning 2일차 (D+18)",
       "date": "2026-11-04"
     },
     "410d9e12-9df7-80bb-8df9-ce7469c53bd3": {
       "folder": "2026-11-05_Python_Deep_Learning_3일차_(D+19)",
-      "last_edited_time": "2026-11-12T13:12:00.000Z",
-      "content_hash": "34398eddf024e9cfed51c9ecbade3f7653b5fc4b4478020ef69d0a63978b5fa9",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "b577df77efb9c55d999b2584f7c0ea46b0d4b861de0ed9a0a946cb033d827be1",
       "status": "draft",
       "title": "Python :  Deep Learning 3일차 (D+19)",
       "date": "2026-11-05"
     },
     "410d9e12-9df7-80b3-b03e-ed41d3c9c99d": {
       "folder": "2026-11-06_Python_Deep_Learning_4일차_(D+20)",
-      "last_edited_time": "2026-11-08T06:15:00.000Z",
-      "content_hash": "4b79c482439162152cf16680fe24ee05cf1255a68eb69334407afb99b92d42db",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "2616f694fbeeaa61fa05b3be27c6fcbecea70af6e46319e8aa7b0d4b14d2aeee",
       "status": "draft",
       "title": "Python :  Deep Learning 4일차 (D+20)",
       "date": "2026-11-06"
     },
     "411d9e12-9df7-8073-bcdf-c50c0fc2ff35": {
       "folder": "2026-11-07_Self-Taught_2026_로보월드_방문_후기",
-      "last_edited_time": "2026-11-21T09:51:00.000Z",
-      "content_hash": "f877ee05762883b5842ca45fca4821264130de6e80a331e2ea108396347a7922",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "8b616ff5a046027a75c6514f1438734f456fd63f4102aeec8fb553527662cdf8",
       "status": "draft",
       "title": "Self-Taught : 2026 로보월드 방문 후기",
       "date": "2026-11-07"
     },
     "412d9e12-9df7-8034-9b50-fee677159e6e": {
       "folder": "2026-11-08_Self-Taught_블로그_개선_(메모_참고)",
-      "last_edited_time": "2026-11-18T07:28:00.000Z",
-      "content_hash": "cb37823f39d9ad8164fcfdd6343bffd89b8073a8286438e9824cbcd7932354ce",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "1274c4a83009bac2fbddc94ad834dfad27e5a8b772ed43f418bc8d9d44ad4932",
       "status": "draft",
       "title": "Self-Taught : 블로그 개선 (메모 참고)",
       "date": "2026-11-08"
     },
     "410d9e12-9df7-8078-b299-e80ccee1ba56": {
       "folder": "2026-11-09_Python_Deep_Learning_5일차_(D+21)",
-      "last_edited_time": "2026-11-18T07:28:00.000Z",
-      "content_hash": "219f5182ec6496e6864d09315960b0fcbdad17f19239d1cedba838d0df01ce6e",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "06cb9c5c72ce5f71b227f34acf833678172e5a66194d66a3f9b1a77944c6df07",
       "status": "draft",
       "title": "Python :  Deep Learning 5일차 (D+21)",
       "date": "2026-11-09"
     },
     "414d9e12-9df7-8056-bd46-dae5123cbef0": {
       "folder": "2026-11-10_LLM_OpenAI_API_1일차_(D+22)",
-      "last_edited_time": "2026-11-18T07:28:00.000Z",
-      "content_hash": "cbb8b46f755a8c3e20db73d6f90b664102758feb762275d0eafc6d7d4fb49625",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "97ee4843f59064606a964e56b5a3e777d467524297d182ad1e4aeaccb4f5e9a2",
       "status": "draft",
       "title": "LLM OpenAI API  1일차 (D+22)",
       "date": "2026-11-10"
     },
     "414d9e12-9df7-801a-b2e7-ce2b5d769b6e": {
       "folder": "2026-11-11_LLM_Multimodal_2일차_(D+23)",
-      "last_edited_time": "2026-11-18T07:28:00.000Z",
-      "content_hash": "91c5b407375f7cf8d96c291ab96db87b080570035c75099baf053d3a690bc020",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "4a20a8ec11e8fc2dfa2dfb0571bf6bb8d2a200f96e0a69ebc43c0200537040a2",
       "status": "draft",
       "title": "LLM Multimodal 2일차 (D+23)",
       "date": "2026-11-11"
     },
     "416d9e12-9df7-80f8-beeb-cba5eb9c4954": {
       "folder": "2026-11-12_LLM_Tool&MCP_3일차_(D+24)",
-      "last_edited_time": "2026-11-18T07:28:00.000Z",
-      "content_hash": "a4253d98c86d7e455a8ca153b2bc5ce7b2bcc37348399b4be2f919eac8636a16",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "5562fc481da25f45caddc72130087466e9ea0ecaa3dbff5f59125bba5f6e9cbd",
       "status": "draft",
       "title": "LLM Tool&MCP 3일차 (D+24)",
       "date": "2026-11-12"
     },
     "417d9e12-9df7-80e6-a078-c949a7f94268": {
       "folder": "2026-11-13_LLM_RAG_4일차_(D+25)",
-      "last_edited_time": "2026-11-18T07:28:00.000Z",
-      "content_hash": "32b7ade019704309e1fbfb4887dbfc0233349c45c649ef52528fefb8b6244e61",
+      "last_edited_time": "2026-11-29T11:46:00.000Z",
+      "content_hash": "7307f7c5808af9cec94ed43411e80fb9ac67f7c7d425636893e9b2fa301f8d7c",
       "status": "draft",
       "title": "LLM RAG 4일차 (D+25)",
       "date": "2026-11-13"
     },
     "419d9e12-9df7-80ec-9aa6-d54d02bf0d05": {
-      "folder": "2026-11-14_Self-Taught_블로그_개선",
-      "last_edited_time": "2026-11-18T07:28:00.000Z",
-      "content_hash": "e24bad2ed2fde3c47243c5afecc30e8ea1766a8638330eed6457f97fce780bd0",
+      "folder": "2026-11-14_[DevLog]_SSS_Robotics_기술_블로그_UI_및_미디어_연동_개선",
+      "last_edited_time": "2026-11-29T11:53:00.000Z",
+      "content_hash": "0ba76a3218f586ee36bc9f91f3cab841320c3de7d09aa8c0f31ce10139042457",
       "status": "draft",
-      "title": "Self-Taught : 블로그 개선",
+      "title": "[DevLog] SSS Robotics 기술 블로그 UI 및 미디어 연동 개선",
       "date": "2026-11-14"
     },
     "419d9e12-9df7-80b9-ba8d-fb888755bacf": {
-      "folder": "2026-11-15_NVIDIA_OpenUSD_는_무엇인가_419d9e",
-      "last_edited_time": "2026-11-22T03:16:00.000Z",
-      "content_hash": "4963903cc2cf5d22f3a6f1d1573ef26d64c85d5f03c0fb461e5944d5d58fed9e",
+      "folder": "2026-11-15_NVIDIA_OpenUSD_개요_물리_시뮬레이션과_3D_데이터_표준",
+      "last_edited_time": "2026-11-29T11:52:00.000Z",
+      "content_hash": "a03cfa51719a20f89a61eacde7c9850a4d1734cfeb98a89d944037701e8f83c5",
       "status": "draft",
-      "title": "NVIDIA OpenUSD 는 무엇인가?",
+      "title": "NVIDIA OpenUSD 개요: 물리 시뮬레이션과 3D 데이터 표준",
       "date": "2026-11-15"
     },
     "419d9e12-9df7-8035-a681-c929e6b93ab9": {
-      "folder": "2026-11-15_NVIDIA_USD,_USDA,_USDC,_USDZ의_차이점은_무엇인가_419d9e",
-      "last_edited_time": "2026-11-22T03:16:00.000Z",
-      "content_hash": "b3ab0390c1413452fb3181bf3401ff915e5d65731e8194fad32fe76404086131",
+      "folder": "2026-11-15_NVIDIA_OpenUSD_포맷_비교_USD,_USDA,_USDC,_USDZ_차이점",
+      "last_edited_time": "2026-11-29T11:52:00.000Z",
+      "content_hash": "fd338b280c22a0ddcaf5004433a649f4688ed30cec2fab45a184392c3108db4d",
       "status": "draft",
-      "title": "NVIDIA USD, USDA, USDC, USDZ의 차이점은 무엇인가?",
+      "title": "NVIDIA OpenUSD 포맷 비교: USD, USDA, USDC, USDZ 차이점",
       "date": "2026-11-15"
     },
     "422d9e12-9df7-80f5-84ba-e0693319b79e": {
-      "folder": "2026-11-25_DLI_3일차_DAY_02._Isaac_Sim_로봇_센서_구성과_ROS_2_연동_(22)",
-      "last_edited_time": "2026-11-26T03:07:00.000Z",
-      "content_hash": "13cfce93a578f3b83581fabe0372037ad4007d5a903cadde3348a4d7d3078f03",
+      "folder": "2026-11-25_DLI_#03_-_Robot_Sensors_&_ROS_2_Integration_로봇_센서_구성과_ROS_2_연동",
+      "last_edited_time": "2026-11-29T11:47:00.000Z",
+      "content_hash": "eedafc4d47af122ff199922d7caadc7815a11dd5f88f77ecda3a00d6973085ab",
       "status": "draft",
-      "title": "DLI 3일차 | DAY 02. Isaac Sim 로봇 센서 구성과 ROS 2 연동 (2/2)",
+      "title": "DLI #03 - Robot Sensors & ROS 2 Integration | 로봇 센서 구성과 ROS 2 연동",
       "date": "2026-11-25"
     },
     "424d9e12-9df7-80df-8a5d-ef6ac34ae47f": {
-      "folder": "2026-11-26_DLI_4일차_DAY_03._Ingesting_Robot_Assets_–_URDF_기반_로봇_가져오기와_시뮬레이션",
-      "last_edited_time": "2026-11-26T06:34:00.000Z",
-      "content_hash": "d869a39b9b24f233743071fd64e01cfa14f704b94de8cabbb88a3525d51074e2",
+      "folder": "2026-11-26_DLI_#04_-_Ingesting_Robot_Assets_URDF_기반_Carter_로봇_가져오기와_시뮬레이션",
+      "last_edited_time": "2026-11-29T11:47:00.000Z",
+      "content_hash": "265f5b229f857e5d887c9951a12203d9ff8b8fa16293136b9539df7616b98865",
       "status": "draft",
-      "title": "DLI 4일차 | DAY 03. Ingesting Robot Assets – URDF 기반 로봇 가져오기와 시뮬레이션",
+      "title": "DLI #04 - Ingesting Robot Assets | URDF 기반 Carter 로봇 가져오기와 시뮬레이션",
       "date": "2026-11-26"
     },
     "425d9e12-9df7-80aa-8aca-e3b613c184fa": {
       "folder": "2026-11-27_DLI_#05_-_Best_Practices_for_Robotics_and_OpenUSD_로봇_에셋_구성·최적화와_IK_통합_실습",
-      "last_edited_time": "2026-11-27T13:52:00.000Z",
-      "content_hash": "4a0821e4dbda9d1b969a019e5243c2fd7bcd5c90afd85a474ec3a56d992044e3",
+      "last_edited_time": "2026-11-29T11:47:00.000Z",
+      "content_hash": "16f3d1d9e3119a631ae9dc0a446ac4b39cc90b9655b5b70f28a52032d413076b",
       "status": "draft",
       "title": "DLI #05 - Best Practices for Robotics and OpenUSD | 로봇 에셋 구성·최적화와 IK 통합 실습",
       "date": "2026-11-27"
+    },
+    "422d9e12-9df7-8026-8df4-c40f38b8a032": {
+      "folder": "2026-11-23_DLI_#01_-_Robotics_Foundations_자율로봇의_이해와_핵심_기술",
+      "last_edited_time": "2026-11-29T11:47:00.000Z",
+      "content_hash": "7270a27d2e41e3f19c46c70a5823c9ec2ed77ca5f1f51f5595e41249c6f3f270",
+      "status": "draft",
+      "title": "DLI #01 - Robotics Foundations | 자율로봇의 이해와 핵심 기술",
+      "date": "2026-11-23"
+    },
+    "422d9e12-9df7-808f-8087-f1468f2d3f27": {
+      "folder": "2026-11-24_DLI_#02_-_Building_Your_First_Robot_in_Isaac_Sim_Isaac_Sim_로봇_제작과_물리·제어_기초",
+      "last_edited_time": "2026-11-29T11:47:00.000Z",
+      "content_hash": "b0d1977841353d1d0a97d43fc4f22c88f77c98841c56b37e6b28f7b43ed1f3ad",
+      "status": "draft",
+      "title": "DLI #02 - Building Your First Robot in Isaac Sim | Isaac Sim 로봇 제작과 물리·제어 기초",
+      "date": "2026-11-24"
     }
   },
-  "last_scan": "2026-11-29T02:59:10.362813+00:00",
+  "last_scan": "2026-11-29T12:02:39.087517+00:00",
   "scan_window": {
-    "scope": "Yesterday",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "last_edited_after": null,
-    "lookback_days": null,
+    "scope": "EDITED_WEEK",
+    "start": null,
+    "end": null,
+    "last_edited_after": "2026-11-15T11:59:50Z",
+    "lookback_days": 14,
     "timezone": "Asia/Seoul"
   }
 }

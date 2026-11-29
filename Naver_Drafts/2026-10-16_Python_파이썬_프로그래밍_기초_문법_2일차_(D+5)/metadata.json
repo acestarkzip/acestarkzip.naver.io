@@ -4,12 +4,12 @@
   "date": "2026-10-16",
   "memo": "파이썬 | 변수, 연산자, 조건문, 반복문 등 기본 문법",
   "tags": [
-    "교육",
+    "가이드",
     "파이썬"
   ],
-  "last_edited_time": "2026-11-12T13:13:00.000Z",
-  "content_hash": "1b020f2aa990943272a7745f2296730860f0160bc00b2c1beed488bc0c6c09ad",
+  "last_edited_time": "2026-11-29T11:46:00.000Z",
+  "content_hash": "50c42da3abeb206fc76dcd30919120366ca01c6ae1a159b6bb8eb3db7bbe4aff",
   "notion_url": "https://app.notion.com/p/Python-2-D-5-409d9e129df78029ae58eb88b17aedcb",
-  "exported_at": "2026-11-22T11:54:22.146178+00:00",
+  "exported_at": "2026-11-29T12:00:00.208548+00:00",
   "status": "draft"
 }
