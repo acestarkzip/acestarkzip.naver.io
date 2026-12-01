@@ -4,3 +4,6 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Temporary Naver drafts are generated on demand and must not be committed.
+Naver_Drafts/
