@@ -98,7 +98,8 @@ def test_save_media_uses_order_number_and_original_name_extension(tmp_path, monk
     import exporter
 
     class FakeResponse:
-        headers = {"Content-Length": "4"}
+        status_code = 200
+        headers = {"Content-Length": "8", "Content-Type": "image/png"}
 
         def __enter__(self):
             return self
@@ -106,24 +107,37 @@ def test_save_media_uses_order_number_and_original_name_extension(tmp_path, monk
         def __exit__(self, exc_type, exc, tb):
             return False
 
+        def close(self):
+            return None
+
         def raise_for_status(self):
             return None
 
         def iter_content(self, chunk_size=65536):
-            yield b"PNG!"
+            yield b"\\x89PNG\\r\\n\\x1a\\n"
 
+    monkeypatch.setattr(
+        exporter.socket,
+        "getaddrinfo",
+        lambda *args, **kwargs: [
+            (exporter.socket.AF_INET, exporter.socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))
+        ],
+    )
     monkeypatch.setattr(exporter.requests, "get", lambda *args, **kwargs: FakeResponse())
     block = {
         "type": "file",
         "file": {
             "name": "robot-diagram.png",
-            "external": {"url": "https://cdn.example.test/download/opaque-id", "mime_type": ""},
+            "external": {
+                "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/download/opaque-id",
+                "mime_type": "image/png",
+            },
         },
     }
     saved = exporter.save_media(block, tmp_path / "images", 7)
     assert saved is not None
     assert saved.name == "이미지_07_robot-diagram.png"
-    assert saved.read_bytes() == b"PNG!"
+    assert saved.read_bytes() == b"\\x89PNG\\r\\n\\x1a\\n"
 
 
 def test_post_body_does_not_append_database_property_tags():
@@ -311,3 +325,28 @@ def test_requested_fetch_mode_prefers_workflow_variable_and_keeps_legacy_fallbac
     assert requested_fetch_mode({"FETCH_MODE": "YESTERDAY", "NAVER_DATE_SCOPE": "Today"}) == "Yesterday"
     assert requested_fetch_mode({"NAVER_DATE_SCOPE": "Week"}) == "Week"
     assert requested_fetch_mode({}) == "Today"
+
+
+def test_notion_media_urls_reject_untrusted_hosts_and_non_https():
+    from exporter import _is_trusted_notion_file_url
+
+    assert not _is_trusted_notion_file_url("http://prod-files-secure.s3.us-west-2.amazonaws.com/image.png")
+    assert not _is_trusted_notion_file_url("https://cdn.example.test/image.png")
+    assert not _is_trusted_notion_file_url("https://127.0.0.1/image.png")
+    assert not _is_trusted_notion_file_url("https://user:pass@prod-files-secure.s3.us-west-2.amazonaws.com/image.png")
+
+
+def test_svg_is_not_classified_as_raster_media():
+    from exporter import _is_raster_media_block
+
+    block = {
+        "type": "file",
+        "file": {
+            "name": "robot-diagram.svg",
+            "external": {
+                "url": "https://example.test/robot-diagram.svg",
+                "mime_type": "image/svg+xml",
+            },
+        },
+    }
+    assert _is_raster_media_block(block) is False
