@@ -114,7 +114,7 @@ def test_save_media_uses_order_number_and_original_name_extension(tmp_path, monk
             return None
 
         def iter_content(self, chunk_size=65536):
-            yield b"\\x89PNG\\r\\n\\x1a\\n"
+            yield b"\x89PNG\r\n\x1a\n"
 
     monkeypatch.setattr(
         exporter.socket,
@@ -137,7 +137,7 @@ def test_save_media_uses_order_number_and_original_name_extension(tmp_path, monk
     saved = exporter.save_media(block, tmp_path / "images", 7)
     assert saved is not None
     assert saved.name == "이미지_07_robot-diagram.png"
-    assert saved.read_bytes() == b"\\x89PNG\\r\\n\\x1a\\n"
+    assert saved.read_bytes() == b"\x89PNG\r\n\x1a\n"
 
 
 def test_post_body_does_not_append_database_property_tags():
