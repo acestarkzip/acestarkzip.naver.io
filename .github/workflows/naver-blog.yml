@@ -1,23 +1,12 @@
 name: Naver Blog Drafts
 
+# 네이버 초안은 필요할 때만 수동 생성합니다.
+# 결과물은 GitHub Actions Artifact로만 제공하며 저장소에는 커밋하지 않습니다.
 on:
-  schedule:
-    # 매일 한국시간 19:07: 오늘 날짜의 글 생성/갱신
-    - cron: '7 19 * * *'
-      timezone: 'Asia/Seoul'
-    # 매일 한국시간 07:07: 어제 날짜의 글 생성/갱신
-    - cron: '7 7 * * *'
-      timezone: 'Asia/Seoul'
-    # 매주 일요일 20:17: 최근 14일 내 수정된 페이지 재수집
-    - cron: '17 20 * * 0'
-      timezone: 'Asia/Seoul'
-    # 매월 1일 20:37: 전체 Notion 페이지 재수집
-    - cron: '37 20 1 * *'
-      timezone: 'Asia/Seoul'
   workflow_dispatch:
     inputs:
       fetch_mode:
-        description: '조회 범위: Today(오늘), Yesterday(어제), Week(최근 7일, 오늘 포함), Month(이번 달 1일~오늘), ALL(전체)'
+        description: '생성 범위: Today(오늘), Yesterday(어제), Week(최근 7일), Month(이번 달), ALL(전체)'
         required: true
         type: choice
         options:
@@ -28,8 +17,9 @@ on:
           - ALL
         default: Today
 
+# Notion 읽기 전용입니다. 저장소에 파일을 커밋하거나 푸시하지 않습니다.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: naver-blog-drafts
@@ -38,13 +28,16 @@ concurrency:
 jobs:
   export:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.11'
           cache: pip
@@ -56,60 +49,32 @@ jobs:
           fc-cache -f
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
 
-      # Notion to GitHub workflow와 동일하게 예약/수동 실행 모드를 결정합니다.
-      - name: Resolve fetch mode (KST schedule and manual choice)
+      - name: Resolve manual fetch mode
         id: fetch-mode
         shell: bash
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE_CRON: ${{ github.event.schedule }}
           INPUT_FETCH_MODE: ${{ inputs.fetch_mode }}
         run: |
           set -euo pipefail
-
-          if [[ "$EVENT_NAME" == "schedule" ]]; then
-            NORMALIZED_CRON="$(echo "${SCHEDULE_CRON:-}" | xargs)"
-            case "$NORMALIZED_CRON" in
-              '7 19 * * *'|'0 19 * * *'|'17 10 * * *') FETCH_MODE="TODAY" ;;
-              '7 7 * * *'|'0 7 * * *'|'5 15 * * *'|'17 22 * * *') FETCH_MODE="YESTERDAY" ;;
-              '17 20 * * 0') FETCH_MODE="EDITED_WEEK" ;;
-              '37 20 1 * *') FETCH_MODE="ALL" ;;
-              *)
-                # cron 분 값이 과거 값으로 전달되더라도 시각으로 예약 의도를 판별합니다.
-                read -r CRON_MINUTE CRON_HOUR CRON_DOM CRON_MONTH CRON_DOW <<< "$NORMALIZED_CRON"
-                if [[ "$CRON_HOUR" == "19" && "$CRON_DOM" == "*" && "$CRON_MONTH" == "*" && "$CRON_DOW" == "*" ]]; then
-                  FETCH_MODE="TODAY"
-                  echo "::warning::이전/변형 cron($NORMALIZED_CRON)을 19시 예약으로 인식했습니다."
-                elif [[ "$CRON_HOUR" == "7" && "$CRON_DOM" == "*" && "$CRON_MONTH" == "*" && "$CRON_DOW" == "*" ]]; then
-                  FETCH_MODE="YESTERDAY"
-                  echo "::warning::이전/변형 cron($NORMALIZED_CRON)을 07시 예약으로 인식했습니다."
-                else
-                  echo "::error::지원하지 않는 예약 cron입니다: $NORMALIZED_CRON"
-                  exit 1
-                fi
-                ;;
-            esac
-          else
-            case "${INPUT_FETCH_MODE,,}" in
-              today) FETCH_MODE="TODAY" ;;
-              yesterday) FETCH_MODE="YESTERDAY" ;;
-              week) FETCH_MODE="WEEK" ;;
-              month) FETCH_MODE="MONTH" ;;
-              all) FETCH_MODE="ALL" ;;
-              *)
-                echo "::error::잘못된 수동 조회 범위입니다: $INPUT_FETCH_MODE"
-                exit 1
-                ;;
-            esac
-          fi
-
-          echo "FETCH_MODE=$FETCH_MODE" >> "$GITHUB_ENV"
+          case "${INPUT_FETCH_MODE,,}" in
+            today) FETCH_MODE="TODAY" ;;
+            yesterday) FETCH_MODE="YESTERDAY" ;;
+            week) FETCH_MODE="WEEK" ;;
+            month) FETCH_MODE="MONTH" ;;
+            all) FETCH_MODE="ALL" ;;
+            *)
+              echo "::error::잘못된 조회 범위입니다: $INPUT_FETCH_MODE"
+              exit 1
+              ;;
+          esac
           echo "fetch_mode=$FETCH_MODE" >> "$GITHUB_OUTPUT"
-          echo ">> 선택된 조회 범위: $FETCH_MODE (Asia/Seoul)"
+          echo "선택된 조회 범위: $FETCH_MODE (Asia/Seoul)"
 
-      - name: Scan Notion posts and create/update Naver drafts
+      - name: Generate temporary Naver drafts
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
@@ -117,14 +82,56 @@ jobs:
           MAX_DOWNLOAD_MB: "50"
         run: python scripts/exporter.py
 
-      - name: Commit generated drafts and processing history
+      # 내부 처리 이력(processed_pages.json)은 산출물에 포함하지 않습니다.
+      # 초안 폴더만 별도 staging 디렉터리로 복사합니다.
+      - name: Prepare artifact files
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Naver_Drafts
-          if git diff --cached --quiet; then
-            echo "변경된 초안이 없습니다."
-          else
-            git commit -m "chore: update Naver blog drafts"
-            git push
-          fi
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from shutil import copytree, rmtree
+
+          source = Path("Naver_Drafts")
+          output = Path("artifact-output")
+          if output.exists():
+              rmtree(output)
+          output.mkdir(parents=True)
+
+          folders = sorted(path for path in source.iterdir() if path.is_dir()) if source.exists() else []
+          for folder in folders:
+              copytree(folder, output / folder.name)
+
+          if not any(output.iterdir()):
+              raise SystemExit("생성된 네이버 초안이 없습니다. 조회 범위를 확인하세요.")
+
+          file_count = sum(1 for path in output.rglob("*") if path.is_file())
+          print(f"임시 초안 폴더: {len(folders)}개")
+          print(f"아티팩트 파일: {file_count}개")
+          PY
+
+      - name: Upload temporary drafts (expires after one day)
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: naver-drafts-${{ github.run_number }}
+          path: artifact-output/
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Publish download and expiration details
+        if: success()
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          ARTIFACT_NAME: naver-drafts-${{ github.run_number }}
+        run: |
+          {
+            echo "## 네이버 임시 초안 생성 완료"
+            echo
+            echo "- 아티팩트: ${ARTIFACT_NAME}"
+            echo "- 보관 기간: 1일 (GitHub Actions 자동 만료)"
+            echo "- 저장소 커밋: 수행하지 않음"
+            echo "- 다운로드: [아티팩트 열기](${ARTIFACT_URL})"
+            echo
+            echo "필요한 파일을 하루 안에 내려받아 주세요."
+          } >> "$GITHUB_STEP_SUMMARY"
