@@ -52,7 +52,7 @@ def date_of(page: dict) -> date | None:
     try:
         return date.fromisoformat(str(value)[:10])
     except ValueError:
-        print(f"[SKIP] 날짜 형식 확인 필요: {value}")
+        print("[SKIP] 날짜 형식 확인 필요")
         return None
 
 
@@ -219,7 +219,7 @@ def save_media(block: dict, folder: Path, index: int) -> Path | None:
                 extension = ".jpg"
 
     if extension not in ALLOWED_RASTER_EXTENSIONS:
-        print(f"[SKIP] 허용되지 않는 이미지 형식: {original_name}")
+        print("[SKIP] 허용되지 않는 이미지 형식")
         return None
 
     destination = folder / f"이미지_{index:02d}_{safe_name(Path(original_name).stem)}{extension}"
@@ -228,7 +228,7 @@ def save_media(block: dict, folder: Path, index: int) -> Path | None:
             response.raise_for_status()
             content_length = int(response.headers.get("Content-Length", "0") or 0)
             if content_length > MAX_DOWNLOAD_BYTES:
-                print(f"[SKIP] 파일 크기 제한 초과: {original_name}")
+                print("[SKIP] 파일 크기 제한 초과")
                 return None
 
             content_type = str(response.headers.get("Content-Type", "")).split(";", 1)[0].strip().lower()
@@ -255,7 +255,7 @@ def save_media(block: dict, folder: Path, index: int) -> Path | None:
         return destination
     except Exception as error:
         destination.unlink(missing_ok=True)
-        print(f"[WARN] 미디어 다운로드 실패 ({original_name}): {error}")
+        print(f"[WARN] 미디어 다운로드 실패 ({type(error).__name__})")
         return None
 
 
@@ -480,7 +480,7 @@ def main() -> None:
     for page in pages:
         page_date = date_of(page)
         if page_date is None:
-            print(f"[SKIP] 날짜 속성이 없거나 올바르지 않은 페이지: {title_of(page)}")
+            print("[SKIP] 날짜 속성이 없거나 올바르지 않은 페이지")
             continue
         if date_scope == "EDITED_WEEK":
             edited_at = notion_datetime(page.get("last_edited_time"))
@@ -519,7 +519,7 @@ def main() -> None:
         last_edited = page.get("last_edited_time", "")
         previous = processed.get(page_id)
         if previous and previous.get("status") == "published":
-            print(f"[SKIP] 발행 완료 페이지 보호: {title_of(page)}")
+            print("[SKIP] 발행 완료 페이지 보호")
             skipped += 1
             continue
 
@@ -533,18 +533,18 @@ def main() -> None:
         content_hash = page_content_fingerprint(page, blocks)
 
         if should_skip_processed_page(previous, last_edited, content_hash, outputs_exist):
-            print(f"[SKIP] 변경 없음: {title_of(page)} (기존 초안 유지)")
+            print("[SKIP] 변경 없는 기존 초안 유지")
             skipped += 1
             continue
 
         if previous:
             if not outputs_exist:
-                print(f"[REBUILD] 기존 초안 파일이 없거나 불완전함: {title_of(page)}")
+                print("[REBUILD] 기존 초안 파일이 없거나 불완전함")
             elif (previous.get("last_edited_time") != last_edited
                   or previous.get("content_hash") != content_hash):
-                print(f"[UPDATE] Notion 본문/속성 변경 감지: {title_of(page)}")
+                print("[UPDATE] Notion 본문 또는 속성 변경 감지")
             else:
-                print(f"[REBUILD] 기존 초안에 내용 해시가 없어 최신 형식으로 갱신: {title_of(page)}")
+                print("[REBUILD] 기존 초안에 내용 해시가 없어 최신 형식으로 갱신")
 
         title = title_of(page)
         memo = memo_of(page)
@@ -758,7 +758,7 @@ def main() -> None:
             "date": page_date.isoformat(),
         }
         created += 1
-        print(f"[DRAFT] {folder_name}")
+        print("[DRAFT] 임시 초안 생성 완료")
 
     tracker["last_scan"] = datetime.now(timezone.utc).isoformat()
     tracker["scan_window"] = {
