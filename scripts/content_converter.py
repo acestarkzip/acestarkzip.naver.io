@@ -760,7 +760,7 @@ def render_plain_text(
 
             elif kind in ("file", "pdf", "video", "audio", "bookmark", "embed", "link_preview"):
                 raw_url = _media_url(data) or data.get("url", "")
-            url = _safe_http_url(raw_url) or ""
+                url = _safe_http_url(raw_url) or ""
                 caption_value = data.get("caption") or []
                 title_value = data.get("title") or ""
                 description_value = data.get("description") or ""
