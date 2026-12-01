@@ -173,9 +173,9 @@ def _download_notion_media(url: str):
 
 def _media_signature_is_valid(extension: str, prefix: bytes) -> bool:
     signatures = {
-        ".png": prefix.startswith(b"\\x89PNG\\r\\n\\x1a\\n"),
-        ".jpg": prefix.startswith(b"\\xff\\xd8\\xff"),
-        ".jpeg": prefix.startswith(b"\\xff\\xd8\\xff"),
+        ".png": prefix.startswith(b"\x89PNG\r\n\x1a\n"),
+        ".jpg": prefix.startswith(b"\xff\xd8\xff"),
+        ".jpeg": prefix.startswith(b"\xff\xd8\xff"),
         ".gif": prefix.startswith((b"GIF87a", b"GIF89a")),
         ".webp": len(prefix) >= 12 and prefix[:4] == b"RIFF" and prefix[8:12] == b"WEBP",
         ".bmp": prefix.startswith(b"BM"),
