@@ -430,3 +430,27 @@ def test_toc_heading_matcher_does_not_match_longer_article_heading():
     assert _is_toc_heading("Table of Contents")
     assert not _is_toc_heading("목차 작성 방법")
     assert not _is_toc_heading("Contents of OpenUSD Stage")
+
+
+
+def test_javascript_links_are_rendered_as_plain_text():
+    item = rt("위험한 링크", {"url": "javascript:alert(1)"})
+    output = rich_text([item])
+    assert output == "위험한 링크"
+    assert "javascript:" not in output
+
+
+def test_svg_media_url_is_not_embedded_in_preview():
+    from content_converter import _safe_media_url
+
+    assert _safe_media_url("https://cdn.example.test/image.svg") is None
+    assert _safe_media_url("http://cdn.example.test/image.png") is None
+    assert _safe_media_url("https://cdn.example.test/image.png") == "https://cdn.example.test/image.png"
+
+
+def test_credentials_and_nonstandard_ports_are_rejected_from_links():
+    from content_converter import _safe_http_url
+
+    assert _safe_http_url("https://user:pass@example.test/path") is None
+    assert _safe_http_url("https://example.test:8443/path") is None
+    assert _safe_http_url("https://example.test/path") == "https://example.test/path"
