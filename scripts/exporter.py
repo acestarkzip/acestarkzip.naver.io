@@ -4,12 +4,14 @@ import os
 import re
 import json
 import hashlib
+import ipaddress
 import mimetypes
+import socket
 import zipfile
 from pathlib import Path
 from datetime import datetime, date, timezone, timedelta
 from zoneinfo import ZoneInfo
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, urljoin
 
 import requests
 
@@ -74,6 +76,15 @@ def safe_name(value: str) -> str:
     return value[:90] or "untitled"
 
 
+ALLOWED_RASTER_EXTENSIONS = frozenset({
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp",
+})
+ALLOWED_RASTER_MIME_TYPES = frozenset({
+    "image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp",
+})
+MAX_MEDIA_REDIRECTS = 5
+
+
 def _is_raster_media_block(block: dict) -> bool:
     kind = block.get("type")
     if kind == "image":
@@ -82,15 +93,94 @@ def _is_raster_media_block(block: dict) -> bool:
         return False
     data = block.get(kind) or {}
     media = data.get("file") or data.get("external") or {}
-    mime = str(media.get("mime_type", "")).lower()
+    mime = str(media.get("mime_type", "")).split(";", 1)[0].strip().lower()
     url = str(media.get("url", "")).lower().split("?", 1)[0]
     name = str(data.get("name", "")).lower().split("?", 1)[0]
-    image_suffixes = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp")
+    url_ext = Path(unquote(urlparse(url).path)).suffix.lower()
+    name_ext = Path(unquote(name)).suffix.lower()
     return (
-        mime.startswith("image/")
-        or url.endswith(image_suffixes)
-        or name.endswith(image_suffixes)
+        mime in ALLOWED_RASTER_MIME_TYPES
+        or url_ext in ALLOWED_RASTER_EXTENSIONS
+        or name_ext in ALLOWED_RASTER_EXTENSIONS
     )
+
+
+def _is_trusted_notion_file_url(url: str) -> bool:
+    """Accept only HTTPS Notion-hosted S3 files on globally routable IPs."""
+    try:
+        parsed = urlparse(str(url or "").strip())
+        if parsed.scheme.lower() != "https" or not parsed.hostname:
+            return False
+        if parsed.username is not None or parsed.password is not None:
+            return False
+        if parsed.port not in (None, 443):
+            return False
+
+        hostname = parsed.hostname.rstrip(".").lower()
+        if "%" in hostname or not re.fullmatch(
+            r"(?:prod-files-secure[.])?s3(?:[.][a-z0-9-]+)?[.]amazonaws[.]com",
+            hostname,
+            flags=re.I,
+        ):
+            return False
+
+        try:
+            addresses = [ipaddress.ip_address(hostname)]
+        except ValueError:
+            records = socket.getaddrinfo(
+                hostname.encode("idna").decode("ascii"),
+                443,
+                type=socket.SOCK_STREAM,
+            )
+            addresses = [
+                ipaddress.ip_address(record[4][0].split("%", 1)[0])
+                for record in records
+            ]
+        return bool(addresses) and all(address.is_global for address in addresses)
+    except (OSError, UnicodeError, ValueError):
+        return False
+
+
+def _download_notion_media(url: str):
+    """Fetch a Notion-hosted file while validating every redirect target."""
+    current_url = str(url or "").strip()
+    for redirect_count in range(MAX_MEDIA_REDIRECTS + 1):
+        if not _is_trusted_notion_file_url(current_url):
+            raise ValueError("허용되지 않은 Notion 파일 다운로드 주소입니다.")
+
+        response = requests.get(
+            current_url,
+            stream=True,
+            timeout=30,
+            allow_redirects=False,
+        )
+        if response.status_code in {301, 302, 303, 307, 308}:
+            location = response.headers.get("Location")
+            response.close()
+            if not location:
+                raise ValueError("미디어 리다이렉트에 Location 헤더가 없습니다.")
+            if redirect_count >= MAX_MEDIA_REDIRECTS:
+                raise ValueError("미디어 리다이렉트 횟수를 초과했습니다.")
+            current_url = urljoin(current_url, location)
+            continue
+        if 300 <= response.status_code < 400:
+            response.close()
+            raise ValueError(f"지원하지 않는 리다이렉트 상태 코드: {response.status_code}")
+        return response
+
+    raise ValueError("미디어 다운로드 응답을 받지 못했습니다.")
+
+
+def _media_signature_is_valid(extension: str, prefix: bytes) -> bool:
+    signatures = {
+        ".png": prefix.startswith(b"\\x89PNG\\r\\n\\x1a\\n"),
+        ".jpg": prefix.startswith(b"\\xff\\xd8\\xff"),
+        ".jpeg": prefix.startswith(b"\\xff\\xd8\\xff"),
+        ".gif": prefix.startswith((b"GIF87a", b"GIF89a")),
+        ".webp": len(prefix) >= 12 and prefix[:4] == b"RIFF" and prefix[8:12] == b"WEBP",
+        ".bmp": prefix.startswith(b"BM"),
+    }
+    return signatures.get(extension, False)
 
 
 def ordered_visual_events(blocks: list[dict]):
@@ -110,44 +200,57 @@ def ordered_visual_events(blocks: list[dict]):
 def save_media(block: dict, folder: Path, index: int) -> Path | None:
     data = block.get(block.get("type"), {}) or {}
     media = data.get("file") or data.get("external") or {}
-    url = media.get("url")
-    if not url or not url.startswith("https://"):
+    if not isinstance(url, str) or not url.strip():
         return None
 
     folder.mkdir(parents=True, exist_ok=True)
     original_name = data.get("name") or f"media_{index}"
-    extension = Path(unquote(urlparse(url).path)).suffix.lower()
-    if extension not in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".pdf"):
-        # Some Notion CDN URLs have no filename suffix; fall back to the
-        # original attachment name before guessing from the MIME type.
+    parsed_url = urlparse(url)
+    extension = Path(unquote(parsed_url.path)).suffix.lower()
+    if extension not in ALLOWED_RASTER_EXTENSIONS:
         name_extension = Path(unquote(str(data.get("name") or ""))).suffix.lower()
-        if name_extension in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".pdf"):
+        if name_extension in ALLOWED_RASTER_EXTENSIONS:
             extension = name_extension
         else:
-            extension = mimetypes.guess_extension(media.get("mime_type", "")) or ".bin"
+            mime = str(media.get("mime_type", "")).split(";", 1)[0].strip().lower()
+            extension = mimetypes.guess_extension(mime) or ".bin"
+            if extension == ".jpe":
+                extension = ".jpg"
+
+    if extension not in ALLOWED_RASTER_EXTENSIONS:
+        print(f"[SKIP] 허용되지 않는 이미지 형식: {original_name}")
+        return None
 
     destination = folder / f"이미지_{index:02d}_{safe_name(Path(original_name).stem)}{extension}"
     try:
-        with requests.get(url, stream=True, timeout=30) as response:
+        with _download_notion_media(url) as response:
             response.raise_for_status()
             content_length = int(response.headers.get("Content-Length", "0") or 0)
             if content_length > MAX_DOWNLOAD_BYTES:
                 print(f"[SKIP] 파일 크기 제한 초과: {original_name}")
                 return None
 
+            content_type = str(response.headers.get("Content-Type", "")).split(";", 1)[0].strip().lower()
             total = 0
+            prefix = b""
             with destination.open("wb") as output:
                 for chunk in response.iter_content(65536):
                     if not chunk:
                         continue
+                    if len(prefix) < 32:
+                        prefix += chunk[: 32 - len(prefix)]
                     total += len(chunk)
                     if total > MAX_DOWNLOAD_BYTES:
                         raise ValueError("파일 크기 제한 초과")
                     output.write(chunk)
 
-        if destination.stat().st_size == 0:
+        if total == 0:
             destination.unlink(missing_ok=True)
             return None
+        if content_type not in ALLOWED_RASTER_MIME_TYPES:
+            raise ValueError(f"허용되지 않는 이미지 MIME 유형입니다: {content_type or 'unknown'}")
+        if not _media_signature_is_valid(extension, prefix):
+            raise ValueError(f"이미지 파일 시그니처가 확장자와 일치하지 않습니다: {extension}")
         return destination
     except Exception as error:
         destination.unlink(missing_ok=True)
