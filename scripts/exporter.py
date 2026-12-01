@@ -200,6 +200,7 @@ def ordered_visual_events(blocks: list[dict]):
 def save_media(block: dict, folder: Path, index: int) -> Path | None:
     data = block.get(block.get("type"), {}) or {}
     media = data.get("file") or data.get("external") or {}
+    url = media.get("url") if isinstance(media, dict) else None
     if not isinstance(url, str) or not url.strip():
         return None
 
