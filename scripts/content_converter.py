@@ -24,13 +24,51 @@ def plain(items: list[dict] | None) -> str:
     return "".join(parts)
 
 
+def _safe_http_url(value: str) -> str | None:
+    """Accept only absolute HTTP(S) URLs without embedded credentials."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if not value or any(ord(char) < 32 for char in value):
+        return None
+    try:
+        parsed = urlparse(value)
+        if parsed.scheme.lower() not in {"http", "https"} or not parsed.hostname:
+            return None
+        if parsed.username is not None or parsed.password is not None:
+            return None
+        allowed_port = 80 if parsed.scheme.lower() == "http" else 443
+        if parsed.port is not None and parsed.port != allowed_port:
+            return None
+        return value
+    except ValueError:
+        return None
+
+
 def _safe_link(item: dict) -> str | None:
-    """Notion's text.link can be null; normalize all link shapes safely."""
+    """Only allow safe web links and mailto in author-provided Notion text."""
     item = item or {}
     text_obj = item.get("text") or {}
     link_obj = text_obj.get("link") or {}
     href = item.get("href") or link_obj.get("url")
-    return href if isinstance(href, str) and href.strip() else None
+    if not isinstance(href, str):
+        return None
+    href = href.strip()
+    if href.lower().startswith("mailto:"):
+        address = href[7:]
+        return href if address and not any(ord(char) < 32 for char in href) else None
+    return _safe_http_url(href)
+
+
+def _safe_media_url(value: str) -> str | None:
+    """Images in previews must use HTTPS and must not point to SVG files."""
+    safe = _safe_http_url(value)
+    if not safe or urlparse(safe).scheme.lower() != "https":
+        return None
+    path = urlparse(safe).path.lower()
+    if path.endswith(".svg") or path.endswith(".svgz"):
+        return None
+    return safe
 
 
 def _rich_text_item(item: dict) -> str:
@@ -460,7 +498,7 @@ def render_blocks(
             caption_items = data.get("caption") or []
             caption = rich_text(caption_items)
             alt = html.escape(plain(caption_items), quote=True)
-            src = image_map.get(block.get("id")) or _media_url(data)
+            src = image_map.get(block.get("id")) or _safe_media_url(_media_url(data))
             if src:
                 output.append(
                     f'<p><img src="{html.escape(src, quote=True)}" alt="{alt}" '
@@ -473,7 +511,8 @@ def render_blocks(
                 output.append("<p>[이미지를 불러오지 못했습니다. 이미지 목록을 확인하세요.]</p>")
 
         elif kind in ("file", "pdf", "video", "audio", "bookmark", "embed", "link_preview"):
-            url = _media_url(data) or data.get("url", "")
+            raw_url = _media_url(data) or data.get("url", "")
+            url = _safe_http_url(raw_url) or ""
             caption_value = data.get("caption") or []
             title_value = data.get("title") or ""
             caption_text = plain(caption_value).strip() if isinstance(caption_value, list) else str(caption_value).strip()
@@ -720,7 +759,8 @@ def render_plain_text(
                 result.append("")
 
             elif kind in ("file", "pdf", "video", "audio", "bookmark", "embed", "link_preview"):
-                url = _media_url(data) or data.get("url", "")
+                raw_url = _media_url(data) or data.get("url", "")
+            url = _safe_http_url(raw_url) or ""
                 caption_value = data.get("caption") or []
                 title_value = data.get("title") or ""
                 description_value = data.get("description") or ""
