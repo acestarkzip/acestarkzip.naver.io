@@ -1,96 +1,96 @@
-# SSS Robotics | Notion → Naver Blog Draft Automation
+# SSS Robotics | Notion-to-Naver Blog Draft Automation
 
-Notion 데이터베이스에서 선택한 조회 범위의 게시글을 찾아 네이버 블로그에 옮기기 쉬운 원고와 이미지 파일을 자동 생성합니다. 기본 조회 범위는 한국시간 기준 오늘 날짜입니다.
+A content preparation pipeline that converts selected Notion articles into Naver Blog-ready drafts, formatted documents, and media packages. The default selection is the current date in Korea Standard Time (KST).
 
-## 동작 원칙
+## Design principles
 
-- 네이버 블로그 편집기에서 지원하지 않는 Notion 전용 서식을 그대로 복제하지 않습니다.
-- TXT는 단순 텍스트 원고이며, 글자 크기와 노란 강조가 필요한 경우 DOCX 서식 원고를 사용합니다.
-- HTML은 미리보기 전용입니다. HTML에서 본문을 복사하지 마세요.
-- 이미지는 `images/` 폴더에 본문 등장 순서대로 `이미지_01_...`, `이미지_02_...` 형식으로 저장합니다.
-- 본문 DOCX의 이미지 삽입 안내는 노란색으로 강조되며, 이미지 파일명과 같은 번호를 사용합니다.
-- 연락처 섹션은 Notion 원문에 있는 YouTube·홈페이지·이메일 텍스트 링크만 유지하며 별도 링크 카드 이미지는 생성하지 않습니다.
-- GitHub Actions는 네이버에 로그인하거나 게시물을 발행하지 않습니다. 원고와 미디어만 준비하며, 최종 확인과 발행은 사용자가 직접 합니다.
+- Prepare content for Naver's editor without attempting to reproduce unsupported Notion-specific formatting.
+- Use TXT for plain text, DOCX for formatted content, and HTML for preview only.
+- Number images in source order under `images/` using the existing naming convention.
+- Highlight image insertion placeholders in DOCX and match them to image file numbers.
+- Preserve YouTube, website, and email text links without generating contact-card images.
+- GitHub Actions prepares drafts only; it does not log into Naver or publish posts. Review and publication remain manual.
 
-## 자동 실행
+## Scheduled and manual execution
 
-- GitHub Actions: `.github/workflows/naver-blog.yml`
-- 실행 주기: 매일 07:07 및 19:07 KST
-- 수동 실행: Actions → Naver Blog Drafts → Run workflow
-- 수동 실행에서는 `Today`, `Yesterday`, `Week`, `Month`, `ALL` 중 조회 범위를 선택합니다.
-- 모든 조회 범위에서 Notion 페이지의 `last_edited_time`과 본문 블록 내용 해시를 처리 이력과 비교합니다. 신규 페이지는 생성하고, 수정된 기존 페이지는 자동 갱신하며, 변경 없는 정상 초안만 건너뜁니다.
-- 기존 초안 폴더나 필수 산출물이 삭제/누락된 경우에는 처리 이력이 남아 있어도 자동으로 다시 생성합니다.
-- `Week`/`Month` 등 날짜 구간 조회는 Notion API 규격에 맞춰 시작일과 종료일 조건을 각각 분리하고 `and` 필터로 결합합니다.
-- 매주 일요일 실행은 Notion의 `last_edited_time`을 기준으로 최근 14일 내 수정된 페이지를 추가로 확인합니다. 날짜 속성의 게시일이 조회 범위를 벗어난 글도 수정된 경우 갱신 대상이 될 수 있습니다.
-- `status`가 `published`인 페이지는 모든 조회 범위에서 갱신하지 않습니다.
-- 매월 1일 실행은 전체 페이지를 조회합니다.
+Workflow: `.github/workflows/naver-blog.yml`. The documented schedule is 07:07 and 19:07 KST daily. Use **Actions → Naver Blog Drafts → Run workflow** for manual execution.
 
-## GitHub Secrets
+Supported selection modes: `Today`, `Yesterday`, `Week`, `Month`, and `ALL`.
 
-Repository Settings → Secrets and variables → Actions에 아래 두 값이 필요합니다.
+- New pages generate drafts.
+- Unpublished pages are refreshed when `last_edited_time` or the content-block hash changes.
+- Missing draft folders or required output files are regenerated.
+- Unchanged, complete drafts are skipped.
+- Pages marked `published` are protected in every mode.
+- Date intervals use separate start and end conditions combined with the Notion API's `and` filter.
+- Sunday runs additionally check pages edited within the previous 14 days, regardless of publication date.
+- The first day of each month runs a full query.
 
-- `NOTION_TOKEN`
-- `NOTION_DATABASE_ID`
+## Configuration
 
-Notion 데이터베이스는 해당 Integration과 공유되어 있어야 합니다.
+Share the source database with the Notion integration. Configure the following in **Settings → Secrets and variables → Actions**:
 
-## Notion 속성 기본값
+| Secret | Purpose |
+| --- | --- |
+| `NOTION_TOKEN` | Notion integration credential |
+| `NOTION_DATABASE_ID` | Source database identifier |
 
-| 환경 변수 | 기본 속성명 | 용도 |
-|---|---|---|
-| `NOTION_PROPERTY_TITLE` | `제목` | 게시글 제목 |
-| `NOTION_PROPERTY_DATE` | `날짜` | 게시일 기준 조회 필터 |
-| `NOTION_PROPERTY_MEMO` | `간단메모` | 내부 관리 메모 |
-| `NOTION_PROPERTY_TAGS` | `태그` | 내부 metadata 보관용이며 네이버 원고에는 자동 추가하지 않음 |
+### Notion properties
 
-## 생성 파일
+The Korean names below are literal schema defaults, not prose requiring translation.
 
-`Naver_Drafts/날짜_제목/` 아래에 생성됩니다.
+| Environment variable | Default property | Purpose |
+| --- | --- | --- |
+| `NOTION_PROPERTY_TITLE` | `제목` | Article title |
+| `NOTION_PROPERTY_DATE` | `날짜` | Publication date filter |
+| `NOTION_PROPERTY_MEMO` | `간단메모` | Internal notes |
+| `NOTION_PROPERTY_TAGS` | `태그` | Internal metadata; not inserted into drafts |
 
-| 파일 | 사용 목적 |
-|---|---|
-| `00_네이버_블로그_사용방법.txt` | 작업 순서 안내 |
-| `01_네이버_제목.txt` | 네이버 제목란에 붙여넣을 제목 |
-| `02_네이버_본문.txt` | 순수 텍스트 대체 원고 |
-| `02_네이버_본문_서식.docx` | **서식 복사용 원고**: 제목 단계별 크기와 노란 이미지 안내 표시 |
-| `03_이미지_목록.txt` | 이미지 번호와 파일명 목록 |
-| `04_발행_체크리스트.txt` | 발행 전 점검 |
-| `05_코드_원문.txt` | 코드 이미지의 원문 백업 (코드가 있을 때만 생성) |
-| `06_미리보기.html` | 브라우저 미리보기 전용 |
-| `07_이미지_전체.zip` | 모든 이미지를 한 번에 내려받기 위한 묶음 파일 |
-| `images/` | 본문 순서대로 번호가 붙은 이미지 |
-| `metadata.json` | Notion 페이지 ID 및 내부 처리 정보 |
+### Additional settings
 
-## 네이버 블로그에 옮기는 방법
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `FETCH_MODE` | `Today` | Local selection mode; supplied by Actions in automated runs |
+| `MAX_DOWNLOAD_MB` | `50` | Per-file media download limit |
+| `CODE_FONT_PATH` | Automatic detection | Optional code-image font path |
 
-1. GitHub에서 해당 초안 폴더를 다운로드하고 압축을 풉니다.
-2. `01_네이버_제목.txt`에서 제목을 복사해 네이버 제목란에 붙여넣습니다.
-3. 글자 크기와 노란 이미지 표시를 적용하려면 `02_네이버_본문_서식.docx`를 Word에서 엽니다. 본문 전체를 복사해 네이버 편집기에 붙여넣습니다.
-4. 제목 크기는 원본 제목 단계 기준으로 `#` 30pt, `##` 28pt, `###` 24pt, `####` 19pt이며, 일반 본문은 15pt입니다. 글꼴·크기·강조가 네이버 편집기에 어떻게 반영되는지 붙여넣은 후 확인하세요.
-5. 노란색으로 표시된 `이미지 NN 삽입 위치` 문구를 지우고, 같은 번호의 이미지를 첨부합니다.
-6. 이미지는 `07_이미지_전체.zip` 하나를 내려받아 압축을 풀면 한 번에 준비됩니다.
-7. 압축을 푼 이미지 파일을 네이버 사진 첨부 창에서 여러 장 선택하고, 파일명 번호와 `03_이미지_목록.txt` 순서에 맞춰 본문 위치에 배치합니다.
-8. 연락처 섹션의 YouTube·Website·Email 텍스트 링크를 확인합니다. 별도 연락처 카드 이미지는 생성하지 않습니다.
-9. `02_네이버_본문.txt`는 서식이 필요 없을 때 사용하는 대체본입니다. TXT 자체에는 글자 크기나 실제 노란색 배경이 저장되지 않습니다.
-10. `06_미리보기.html`은 미리보기 전용입니다. 이 파일의 본문을 복사해 네이버에 붙여넣지 마세요.
-11. 최종 미리보기 후 직접 발행합니다.
+## Generated files
 
-## 코드 이미지
+Output is stored in `Naver_Drafts/<date>_<title>/`. Existing Korean filenames are retained for compatibility with the generator.
 
-코드는 한글 주석을 포함해 이미지로 만들며, 원문은 `05_코드_원문.txt`에 보존합니다. GitHub Actions는 `fonts-noto-cjk`를 설치하고, 로컬 환경에서는 설치된 한국어 지원 폰트를 탐색합니다.
+| File | Purpose |
+| --- | --- |
+| `00_네이버_블로그_사용방법.txt` | Usage instructions |
+| `01_네이버_제목.txt` | Article title |
+| `02_네이버_본문.txt` | Plain-text article |
+| `02_네이버_본문_서식.docx` | Formatted article with image placeholders |
+| `03_이미지_목록.txt` | Ordered image list |
+| `04_발행_체크리스트.txt` | Publication checklist |
+| `05_코드_원문.txt` | Original code backup, when applicable |
+| `06_미리보기.html` | Browser preview only |
+| `07_이미지_전체.zip` | Image download bundle |
+| `images/` | Numbered images in source order |
+| `metadata.json` | Notion page ID and processing metadata |
 
-## 설정 옵션
+## Publication workflow
 
-| 변수 | 기본값 | 설명 |
-|---|---|---|
-| `FETCH_MODE` | `Today` | 로컬 실행 조회 범위. GitHub Actions에서는 워크플로가 자동 전달 |
-| `MAX_DOWNLOAD_MB` | `50` | 파일당 미디어 다운로드 제한 |
-| `CODE_FONT_PATH` | 자동 탐색 | 코드 이미지 폰트 경로를 강제 지정 |
+1. Download and extract the relevant draft folder.
+2. Copy the title from the title TXT file into Naver Blog.
+3. Open the formatted DOCX in Word and paste its body into the editor.
+4. Verify formatting after pasting: heading sizes are H1 30 pt, H2 28 pt, H3 24 pt, H4 19 pt, and body 15 pt.
+5. Extract the image ZIP, upload the images, and place each numbered image at its matching highlighted placeholder. Remove the placeholder text.
+6. Check the ordered image list and the YouTube, website, and email links.
+7. Use the plain TXT version when formatting is unnecessary. TXT cannot retain font sizes or yellow highlights.
+8. Use HTML only for browser preview, not for copying content into Naver.
+9. Review the publication checklist and final preview, then publish manually.
 
-## Public 저장소 주의
+## Code rendering
 
-이 저장소가 Public이면 `Naver_Drafts/`에 커밋된 원고, 이미지, `metadata.json`도 공개됩니다. 공개할 콘텐츠만 Notion에 작성하거나 저장소 공개 범위를 조정하세요. API 토큰과 비밀번호는 GitHub Secrets에만 보관하고 저장소 파일에 넣지 마세요.
+Code snippets are rendered as images, including Korean comments. The original code is preserved separately when applicable. GitHub Actions installs `fonts-noto-cjk`; local execution searches installed Korean-compatible fonts.
 
+## Incremental updates and recovery
+
+`processed_pages.json` stores per-page processing history, including Notion edit timestamps and generated folders. Do not routinely delete or reset it.
 
 ```json
 {
@@ -99,14 +99,10 @@ Notion 데이터베이스는 해당 Integration과 공유되어 있어야 합니
 }
 ```
 
-## 자동 업데이트 및 중복 방지
+On the first run with content hashes, older unpublished drafts within the selected range may be refreshed once. Later runs skip unchanged complete outputs. Missing files are restored automatically. The `Week` selection covers the most recent seven days by publication date; the Sunday `EDITED_WEEK` run also detects edits to older articles.
 
-수동으로 `Week`를 실행하면 조회 범위 선택만으로 다음 규칙에 따라 초안을 관리합니다. 기존 처리 기록을 비우거나 별도 체크박스를 선택할 필요가 없습니다. 첫 실행에서는 기존 처리 기록에 본문 해시가 없으므로 선택 범위 내 미발행 초안을 한 번 갱신하고, 이후에는 변경 사항이 있을 때만 갱신합니다.
+## Privacy and security
 
-- 새 Notion 페이지: 초안 생성
-- 기존 미발행 페이지의 `last_edited_time` 또는 본문 블록 내용 변경: 초안 자동 갱신
-- 기존 초안 폴더 또는 필수 산출물 누락: 초안 자동 복구
-- 수정 시각과 본문 해시가 같고 초안 파일이 정상 존재: 재생성하지 않고 건너뜀
-- `status`가 `published`인 페이지: 모든 조회 범위에서 보호
+In a public repository, committed drafts, images, and processing metadata are publicly accessible. Review content before committing it and restrict repository visibility where appropriate. Store API credentials exclusively in GitHub Secrets or local environment configuration, never in committed files.
 
-`processed_pages.json`은 페이지별 Notion 수정 시각과 생성 폴더를 기억하는 처리 이력입니다. 평소에는 삭제하거나 비우지 마세요. Notion 페이지를 수정하면 다음 해당 조회 범위 실행 시 변경 사항이 반영됩니다. `Week`는 게시일 기준 최근 7일을 조회하므로, 게시일이 7일보다 오래된 글의 수정까지 확인하려면 일요일 자동 `EDITED_WEEK` 실행을 이용하세요.
+[SSS Robotics](https://www.sssrobotics.com/)
